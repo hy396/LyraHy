@@ -369,6 +369,10 @@
 		{
 			"Name": "ModelContextProtocol",
 			"Enabled": true
+		},
+		{
+			"Name": "UnrealSharp",
+			"Enabled": true
 		}
 	],
 	"EpicSampleNameHash": "451731683"

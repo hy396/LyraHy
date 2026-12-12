@@ -1,0 +1,254 @@
+{
+	"folders": [
+		{ "name": "游戏代码", "path": "Source" },
+		{ "name": "我的插件 RPGCore", "path": "Plugins/GameFeatures/RPGCore" },
+		{ "name": "Lua 脚本", "path": "Content/Script" },
+		{ "name": "C# 脚本", "path": "Script" },
+		{ "name": "日志", "path": "Saved/Logs" }
+	],
+	"settings": {
+		// ==================== 文件视图 ====================
+		"files.exclude": {
+			"**/Binaries": true,
+			"**/Intermediate": true,
+			"**/DerivedDataCache": true,
+			"**/*.obj": true,
+			"**/*.pch": true
+		},
+		"search.exclude": {
+			"**/Binaries": true,
+			"**/Intermediate": true,
+			"**/DerivedDataCache": true,
+			"**/*.uasset": true,
+			"**/*.umap": true
+		},
+		"files.watcherExclude": {
+			"**/Binaries/**": true,
+			"**/Intermediate/**": true,
+			"**/DerivedDataCache/**": true,
+			"**/Content/**": true
+		},
+		"files.associations": {
+			"*.uproject": "jsonc",
+			"*.uplugin": "jsonc",
+			"*.usf": "hlsl",
+			"*.ush": "hlsl"
+		},
+
+		// ==================== C++ 智能提示 ====================
+		// 真正的配置在 Source/.vscode/c_cpp_properties.json，
+		// 由 Tools/generate_intellisense.py 从 UE 编译产物自动生成。
+		// 这里只放全局开关和性能参数。
+		"C_Cpp.intelliSenseEngine": "default",
+		"C_Cpp.intelliSenseEngineFallback": "enabled",
+		"C_Cpp.errorSquiggles": "enabled",
+		"C_Cpp.autocompleteAddParentheses": true,
+		// UE 项目头文件极多，缓存和内存都要调大，否则会频繁重建索引
+		"C_Cpp.intelliSenseCacheSize": 20480,
+		"C_Cpp.intelliSenseMemoryLimit": 8192,
+		"C_Cpp.default.cppStandard": "c++20",
+		"C_Cpp.default.cStandard": "c17",
+		"C_Cpp.default.intelliSenseMode": "windows-msvc-x64",
+		"C_Cpp.default.compilerPath": "D:/cpp/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64/cl.exe",
+		// 不要在生成的中间代码里跳来跳去
+		"C_Cpp.files.exclude": {
+			"**/Intermediate/**": true,
+			"**/Binaries/**": true,
+			"**/DerivedDataCache/**": true
+		},
+
+		// 关掉 clangd，只留 C/C++ 扩展。
+		// 两个语言服务器同时跑会给同一行代码报两遍错，补全也会互相抢。
+		// 这个开关是 clangd 扩展自带的（默认 true），工作区级别关掉不影响其他项目。
+		"clangd.enable": false,
+
+		// ==================== Lua 智能提示 ====================
+		// UnLua 会反射出引擎类型定义放在插件目录里，
+		// 把这两个目录当外部库引入，就能补全 UE.XXX 和各类 UClass。
+		"Lua.runtime.version": "Lua 5.4",
+		"Lua.workspace.library": [
+			"D:/Unreal Projects/LyraHy/Plugins/UnLua/Content/IntelliSense",
+			"D:/Unreal Projects/LyraHy/Plugins/UnLua/Intermediate/IntelliSense"
+		],
+		"Lua.workspace.ignoreDir": [
+			"Intermediate",
+			"Binaries",
+			"Saved",
+			"DerivedDataCache"
+		],
+		"Lua.diagnostics.globals": [
+			"UE",
+			"UnLua",
+			"UE4",
+			"Class",
+			"Super",
+			"self"
+		],
+
+		// 下面几项是为了压掉另外两个 Lua 插件的重复提示。
+		// 配置是按 sumneko.lua（LuaLS）写的，emmylua / luahelper 会和它抢补全和报错。
+		// 这里只能关掉它们的部分能力，想彻底干净就在扩展面板里手动禁用这两个插件。
+		"emmylua.completion.enable": false,
+		"emmylua.hover.enable": false,
+		"emmylua.semanticTokens.enable": false,
+		"emmylua.hint.enable": false,
+		"luahelper.Warn.AllEnable": false,
+
+		// ==================== 编辑器 ====================
+		// UE 的 C++ 规范是 Tab 缩进，别让格式化工具改成空格
+		"editor.formatOnSave": false,
+		"editor.detectIndentation": false,
+		"[cpp]": {
+			"editor.insertSpaces": false,
+			"editor.tabSize": 4
+		},
+		"[c]": {
+			"editor.insertSpaces": false,
+			"editor.tabSize": 4
+		},
+		"[lua]": {
+			"editor.insertSpaces": true,
+			"editor.tabSize": 4
+		},
+		"[json]": {
+			"editor.insertSpaces": true
+		},
+		"files.encoding": "utf8",
+		"files.trimTrailingWhitespace": false,
+		"files.insertFinalNewline": false,
+		"editor.foldingStrategy": "indentation",
+		"editor.largeFileOptimizations": true,
+
+		"terminal.integrated.defaultProfile.windows": "PowerShell",
+		"terminal.integrated.cwd": "${workspaceFolder:游戏代码}"
+	},
+
+	// ==================== 编译任务 ====================
+	// 全部走项目根的 BuildLyra.bat（它已处理 UBA 文件占用问题）。
+	// 用 type: process 直接调 cmd.exe，而不是 type: shell ——
+	// 因为工作区路径带空格（"Unreal Projects"），shell 模式容易把路径拆成两个参数。
+	// 按 Ctrl+Shift+B 触发默认的「编译编辑器」。
+	"tasks": {
+		"version": "2.0.0",
+		"tasks": [
+			{
+				"label": "编译：编辑器 (Development)",
+				"detail": "BuildLyra.bat editor —— 日常开发用这个",
+				"type": "process",
+				"command": "cmd.exe",
+				"args": [
+					"/c",
+					"${workspaceFolder:游戏代码}\\..\\BuildLyra.bat",
+					"editor"
+				],
+				"group": {
+					"kind": "build",
+					"isDefault": true
+				},
+				"problemMatcher": ["$msCompile"],
+				"presentation": {
+					"reveal": "always",
+					"panel": "dedicated",
+					"clear": true
+				}
+			},
+			{
+				"label": "编译：游戏 (Development)",
+				"detail": "BuildLyra.bat game",
+				"type": "process",
+				"command": "cmd.exe",
+				"args": [
+					"/c",
+					"${workspaceFolder:游戏代码}\\..\\BuildLyra.bat",
+					"game"
+				],
+				"group": "build",
+				"problemMatcher": ["$msCompile"],
+				"presentation": {
+					"reveal": "always",
+					"panel": "dedicated",
+					"clear": true
+				}
+			},
+			{
+				"label": "编译：Shipping",
+				"detail": "BuildLyra.bat shipping —— 打包前用",
+				"type": "process",
+				"command": "cmd.exe",
+				"args": [
+					"/c",
+					"${workspaceFolder:游戏代码}\\..\\BuildLyra.bat",
+					"shipping"
+				],
+				"group": "build",
+				"problemMatcher": ["$msCompile"],
+				"presentation": {
+					"reveal": "always",
+					"panel": "dedicated",
+					"clear": true
+				}
+			},
+			{
+				"label": "修复：重建损坏的 .lib",
+				"detail": "遇到 LNK1136 时用，先关掉编辑器",
+				"type": "process",
+				"command": "cmd.exe",
+				"args": [
+					"/c",
+					"${workspaceFolder:游戏代码}\\..\\BuildLyra.bat",
+					"fixlib"
+				],
+				"problemMatcher": [],
+				"presentation": {
+					"reveal": "always",
+					"panel": "dedicated",
+					"clear": true
+				}
+			},
+			{
+				"label": "重新生成 C++ 智能提示配置",
+				"detail": "新增 C++ 模块或改插件后跑一次，然后重载 VSCode 窗口",
+				"type": "process",
+				"command": "C:/Users/幻雨/.workbuddy-ai/binaries/python/versions/3.13.12/python.exe",
+				"args": [
+					"${workspaceFolder:游戏代码}\\..\\Tools\\generate_intellisense.py"
+				],
+				"problemMatcher": [],
+				"presentation": {
+					"reveal": "always",
+					"panel": "dedicated",
+					"clear": true
+				}
+			}
+		]
+	},
+
+	// ==================== 调试 ====================
+	// 日常调试用「附加」：先正常启动编辑器，再从 VSCode 挂上去。
+	// 这样断点、调用栈、UE 的 natvis 类型展开都能用，而且不用等编辑器启动。
+	"launch": {
+		"version": "0.2.0",
+		"configurations": [
+			{
+				"name": "附加到 UnrealEditor",
+				"type": "cppvsdbg",
+				"request": "attach",
+				"processName": "UnrealEditor.exe",
+				"symbolSearchPath": "${workspaceFolder:游戏代码}/../Binaries/Win64",
+				"visualizerFile": "D:/UE_5.8/Engine/Extras/VisualStudioDebugging/Unreal.natvis"
+			},
+			{
+				"name": "启动编辑器并调试",
+				"type": "cppvsdbg",
+				"request": "launch",
+				"program": "D:/UE_5.8/Engine/Binaries/Win64/UnrealEditor.exe",
+				"args": [
+					"${workspaceFolder:游戏代码}\\..\\LyraHy.uproject"
+				],
+				"cwd": "${workspaceFolder:游戏代码}/..",
+				"visualizerFile": "D:/UE_5.8/Engine/Extras/VisualStudioDebugging/Unreal.natvis",
+				"console": "integratedTerminal"
+			}
+		]
+	}
+}

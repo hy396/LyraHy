@@ -23,10 +23,11 @@ public class VRM4URender : ModuleRules
 				"Projects",
 				"RenderCore",
 
-                "RHI",
-                //"ShaderCore",
-                "Renderer",
+				"RHI",
+				//"ShaderCore",
+				"Renderer",
 				"VRM4U",
+				"Slate", // VrmCustomStencilNotification 用到 FSlateNotificationManager
 			});
 		if (Target.bBuildEditor)
 		{
